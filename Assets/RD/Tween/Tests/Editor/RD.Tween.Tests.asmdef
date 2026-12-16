@@ -1,0 +1,24 @@
+{
+  "name": "RD.Tween.Tests",
+  "rootNamespace": "RD.Tween.Tests",
+  "references": [
+    "RD.Tween.Internal",
+    "RD.Tween"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "defineConstraints": [
+    "RD_TWEEN_TEST_FRAMEWORK"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.test-framework",
+      "expression": "1.1.0",
+      "define": "RD_TWEEN_TEST_FRAMEWORK"
+    }
+  ]
+}

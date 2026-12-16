@@ -1,0 +1,5 @@
+{
+    "name": "RD.Tween",
+    "rootNamespace": "RD.Tween",
+    "references": ["RD.Tween.Internal"]
+}

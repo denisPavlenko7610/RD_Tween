@@ -1,0 +1,76 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/UnityTemplates/Foundation/Demo/SharedSupport/UI/DemoStyle.uss?fileID=7433441132597879392&amp;guid=adbf575a321e468fbda2eae1c7037d1e&amp;type=3#DemoStyle" />
+    <Style src="ExampleView.uss" />
+    <ui:VisualElement class="page">
+        <ui:ScrollView class="scroll">
+            <ui:VisualElement class="shell">
+                <ui:Label text="TWEEN" class="eyebrow" />
+                <ui:Label text="Small animations with explicit ownership and lifecycle" class="title" />
+                <ui:Label text="Run sequences, compare easing, control a long-running tween, and await completion. Every visual below is authored in this UXML." class="description" />
+
+                <ui:VisualElement class="workspace">
+                    <ui:VisualElement class="card actions-card">
+                        <ui:Label text="PLAYGROUND" class="section-title" />
+                        <ui:Label text="Start one main animation, then use its lifecycle controls." class="section-copy" />
+                        <ui:VisualElement class="stack">
+                        <ui:Button name="launch" text="Launch Sequence (Append + Join)" class="btn btn--primary" />
+                        <ui:Button name="compare" text="Compare Linear / Back / Bounce" class="btn" />
+                        <ui:Button name="yoyo" text="Start Infinite Yoyo" class="btn" />
+                        <ui:Button name="feedback" text="Play Unscaled Hit Feedback" class="btn" />
+                        <ui:Button name="await" text="Launch and Await Completion" class="btn" />
+                        </ui:VisualElement>
+
+                        <ui:Label text="LIFECYCLE" class="section-title section-title--spaced" />
+                        <ui:VisualElement class="button-row">
+                            <ui:Button name="pause" text="Pause" class="btn btn--small btn--center" />
+                            <ui:Button name="resume" text="Resume" class="btn btn--small btn--center" />
+                            <ui:Button name="rewind" text="Rewind" class="btn btn--small btn--center" />
+                            <ui:Button name="complete" text="Complete" class="btn btn--small btn--center" />
+                            <ui:Button name="kill" text="Kill" class="btn btn--small btn--center btn--danger" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="state-header spaced">
+                            <ui:Label text="LIVE STATE" class="section-title" />
+                            <ui:Label name="status" text="Ready" class="status status--success" />
+                        </ui:VisualElement>
+                        <ui:Label name="state" class="state" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="card preview-card">
+                        <ui:Label text="LAUNCH SEQUENCE" class="section-title" />
+                        <ui:Label text="Move and glow share one timeline; the interval extends sequence completion." class="section-copy" />
+                        <ui:VisualElement class="space-lane">
+                            <ui:VisualElement class="orbit-line" />
+                            <ui:VisualElement class="destination" />
+                            <ui:VisualElement name="ship-glow" class="ship-glow" />
+                            <ui:VisualElement name="ship" class="ship">
+                                <ui:VisualElement class="ship__nose" />
+                                <ui:VisualElement class="ship__body" />
+                                <ui:VisualElement class="ship__wing ship__wing--top" />
+                                <ui:VisualElement class="ship__wing ship__wing--bottom" />
+                                <ui:VisualElement class="ship__engine" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="alert" class="alert">
+                                <ui:Label text="HIT" class="alert__text" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:Label text="EASING COMPARISON" class="section-title section-title--spaced" />
+                        <ui:VisualElement class="ease-row">
+                            <ui:Label text="Linear" class="ease-label" />
+                            <ui:VisualElement class="ease-track"><ui:VisualElement name="marker-linear" class="ease-marker" /></ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="ease-row">
+                            <ui:Label text="OutBack" class="ease-label" />
+                            <ui:VisualElement class="ease-track"><ui:VisualElement name="marker-back" class="ease-marker ease-marker--back" /></ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="ease-row">
+                            <ui:Label text="OutBounce" class="ease-label" />
+                            <ui:VisualElement class="ease-track"><ui:VisualElement name="marker-bounce" class="ease-marker ease-marker--bounce" /></ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

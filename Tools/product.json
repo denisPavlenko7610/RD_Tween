@@ -1,0 +1,17 @@
+{
+  "displayName": "RD Tween",
+  "version": "1.0.0",
+  "assetRoot": "Assets/RD/Tween",
+  "outputPrefix": "RD.Tween",
+  "unity": "6000.0.85f2",
+  "maxAssetPathLength": 150,
+  "media": {
+    "icon": [160, 160],
+    "card": [420, 280],
+    "cover": [1950, 1300],
+    "screenshotMinWidth": 1200
+  },
+  "forbiddenExtensions": [".csproj", ".sln", ".slnx", ".user", ".orig", ".tmp", ".rdbackup", ".zip", ".rar", ".7z", ".unitypackage"],
+  "forbiddenNames": ["AGENTS.md", ".DS_Store", "Thumbs.db"],
+  "requiredFiles": ["README.md", "CHANGELOG.md", "Demo/TweenExample.unity"]
+}

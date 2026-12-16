@@ -1,0 +1,47 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+*.unitypackage
+*.unitypackage.meta
+
+# IDE / solution files
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.DotSettings.user
+*.pidb
+*.booproj
+
+# Crash / debug / test leftovers
+sysinfo.txt
+crashlytics-build.properties
+TestResults/
+*.pdb
+*.mdb
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python cache (AssetStore/make_art.py)
+__pycache__/
+*.pyc
+
+# Claude Code local settings
+.claude/settings.local.json

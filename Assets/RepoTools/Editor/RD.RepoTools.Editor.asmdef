@@ -1,0 +1,9 @@
+{
+    "name": "RD.RepoTools.Editor",
+    "rootNamespace": "RD.RepoTools",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": false
+}

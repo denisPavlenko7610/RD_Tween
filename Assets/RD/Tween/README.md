@@ -219,4 +219,5 @@ list once per Unity update mode. Creation, delegate attachments, completion noti
 costs depend on the consumer. The explicit `TweenWorkloadMeasurements` Play Mode fixture reports managed creation,
 first sample, steady-state update, mass completion and kill costs for standalone tweens and short sequences.
 
-Open `Demo/TweenExample.unity` for the UI Toolkit example and see `Demo/README.md` for its controls.
+Open `Demo/TweenExample.unity` for the showcase (easings, UI motion, transforms, sequences, async and a stress test)
+and see `Demo/README.md` for what each tab shows.

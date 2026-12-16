@@ -15,7 +15,7 @@ Lightweight allocation-conscious tween library: values, transforms, UI, sequence
 
 ## Key features
 
-- Tween float, Vector2, Vector3, Color and Quaternion, with relative/from values and 29 easings.
+- Tween float, Vector2, Vector3, Color and Quaternion, with relative/from values and 31 easing curves.
 - Transform, CanvasGroup and optional uGUI extensions (`com.unity.ugui`).
 - Sequences, delays, jump, punch and shake effects.
 - Awaitable integration (`await tween`), cancellation and safe kill on owner destruction.

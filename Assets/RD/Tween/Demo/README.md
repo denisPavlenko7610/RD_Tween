@@ -1,7 +1,20 @@
-# Tween example
+# Tween showcase
 
-Open `TweenExample.unity` and enter Play Mode. The example uses authored UI Toolkit visuals, while the animation logic
-uses only the public Tween API; the scene intentionally uses the lazy default manager with no composition root.
+Open `TweenExample.unity` and enter Play Mode. The scene is self-contained: the UI is built in code
+(`Showcase/ShowcaseController.cs`) and styled by `Showcase/Showcase.uss`; 3D content is created at runtime. It works in
+the Built-in Render Pipeline and URP. Enable **Auto tour** in the sidebar to cycle through the tabs.
+
+| Tab | What it shows |
+| --- | --- |
+| Easings | All 31 `EaseType` curves, each driven by its own tween on one looping sequence. Click a curve to inspect it. |
+| UI motion | Reward popup with staggered items, coin counter, XP bar, toast and screen shake built from sequences. |
+| Transforms & effects | `LocalMoveTo`, `Tween.To` on any value, `ScaleTo` + color, `LocalJumpTo`, `PunchScale`, `ShakeLocalPosition`. |
+| Sequences & lifecycle | `Append`, `Join`, `Insert`, `AppendInterval` on a live timeline; Play, Pause, Rewind, Complete, Kill, speed and loops. |
+| async / await | A top-to-bottom flow with `WaitForCompletionAsync` and `WaitForLoopsAsync`, plus safe cancellation. |
+| Stress test | 1 000 to 25 000 independent `Vector3` tweens drawn with GPU instancing, with frame time and GC statistics. |
+
+Every page passes itself as the tween target and calls `Tween.Kill(this)` when it is hidden, so switching tabs never
+leaves animations running.
 
 ## Composition (code-only)
 
@@ -20,21 +33,6 @@ protected override void Configure(IContainerBuilder builder)
 `HudPulseService` receives the manager through constructor injection and creates tweens with `tweens.To(...)`, so its
 animations live and die with that manager, not with the global default. The module itself has no DI dependency; the
 manager is disposed with its owner and kills its active tweens.
-
-## What to try
-
-1. **Launch Sequence** creates unplayed property tweens and passes them to `Append` and `Join`. The sequence takes
-   ownership, and a final interval delays completion.
-2. **Compare Linear / Back / Bounce** runs three children on one sequence timeline so their easing differences are
-   directly visible.
-3. **Start Infinite Yoyo** configures `SetLoops(-1, TweenLoopType.Yoyo)`. Use Pause, Resume, Rewind, Complete, and Kill
-   to inspect lifecycle behavior.
-4. **Play Unscaled Hit Feedback** uses unscaled time and a separate ID, so it is independent from the main animation.
-5. **Launch and Await Completion** awaits `WaitForCompletionAsync` with a token tied to the bound view. Killing the tween also
-   releases the waiter. Detaching the view or disabling the controller cancels it.
-
-The live state shows the current lifecycle state, normalized position, completed loops, active standalone tween count,
-and ID lookup.
 
 ## Common property tween
 

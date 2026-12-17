@@ -2,6 +2,16 @@
 
 Version source: `Tools/product.json`. A bump keeps `AssetStore/Listing.md` and the package `CHANGELOG.md` in sync.
 
+## Link source into a Unity project
+
+```powershell
+.\Tools\Link-Tween.ps1 -Project 'C:\Path\To\UnityProject'
+```
+
+Run the linker with the consumer Unity Editor closed. It creates junctions for `Runtime`, `Foundation` and `UGUI`,
+preserves existing Unity metadata, and ignores the linked source folders in the consumer project. The source remains in
+this checkout; no package code is copied.
+
 ```powershell
 .\Tools\Release.ps1 -Show
 .\Tools\Release.ps1 -Check                  # validate only

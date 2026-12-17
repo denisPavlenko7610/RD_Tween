@@ -45,3 +45,6 @@ __pycache__/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Store video is large; it lives on YouTube/Vimeo
+AssetStore/Media/*.mp4

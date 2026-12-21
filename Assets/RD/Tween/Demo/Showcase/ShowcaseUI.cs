@@ -7,6 +7,11 @@ namespace RD.Tween.Examples
 	/// <summary>Small factory helpers that keep the page code readable.</summary>
 	internal static class ShowcaseUI
 	{
+		/// <summary>True when the player starts with -hide-stats (or while recording a trailer): hides FPS and frame-time readouts.</summary>
+		public static bool HideStats { get; } = HasArg("-hide-stats") || HasArg("-showcase-record");
+
+		private static bool HasArg(string name) => System.Array.IndexOf(System.Environment.GetCommandLineArgs(), name) >= 0;
+
 		public static readonly Color Background = new(0.059f, 0.071f, 0.133f);
 		public static readonly Color Accent = new(0.486f, 0.361f, 1f);
 		public static readonly Color Cyan = new(0.224f, 0.776f, 0.957f);

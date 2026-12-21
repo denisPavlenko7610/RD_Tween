@@ -83,6 +83,12 @@ namespace RD.Tween.Examples
 			}
 
 			_nextStats = Time.unscaledTime + 0.25f;
+			if (ShowcaseUI.HideStats)
+			{
+				_stats.text = string.Empty;
+				return;
+			}
+
 			string text =
 				$"Active tweens: {TweenApi.ActiveCount():N0}\n" +
 				$"Frame: {_smoothedDelta * 1000f:0.0} ms  ({1f / _smoothedDelta:0} FPS)";

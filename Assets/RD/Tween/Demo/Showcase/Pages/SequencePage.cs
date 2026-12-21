@@ -192,7 +192,7 @@ namespace RD.Tween.Examples
 		private void SetX(float value)
 		{
 			_x = value;
-			float travel = Mathf.Max(0f, _stage.resolvedStyle.width - 150f);
+			float travel = Mathf.Max(0f, _stage.resolvedStyle.width - 260f);
 			ShowcaseUI.SetTranslate(_actor, travel * value, 0f);
 		}
 

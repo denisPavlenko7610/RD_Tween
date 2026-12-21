@@ -121,8 +121,8 @@ namespace RD.Tween.Examples
 				{
 					await ShowRewardAsync(token);
 					Highlight(-1);
-					Log("Done. Restarting in 1.5 s...");
-					await Awaitable.WaitForSecondsAsync(1.5f, token);
+					Log("Done. Restarting in 0.6 s...");
+					await Awaitable.WaitForSecondsAsync(0.6f, token);
 				}
 			}
 			catch (OperationCanceledException)

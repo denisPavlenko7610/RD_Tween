@@ -84,7 +84,7 @@ namespace RD.Tween.Examples
 		private void StartGrid()
 		{
 			TweenSequence sequence = TweenApi.Sequence();
-			sequence.Append(TweenApi.To(this, () => _clock, value => _clock = value, 1f, Duration, autoPlay: false).From(0f));
+			sequence.Append(TweenApi.To(this, () => _clock, value => _clock = value, 1f, Duration, autoPlay: false).From(0f).SetEase(EaseType.Linear));
 
 			foreach (Cell cell in _cells)
 			{
@@ -120,7 +120,7 @@ namespace RD.Tween.Examples
 
 			_focus?.Kill();
 			TweenSequence sequence = TweenApi.Sequence()
-				.Append(TweenApi.To(this, () => _focusClock, value => _focusClock = value, 1f, Duration, autoPlay: false).From(0f))
+				.Append(TweenApi.To(this, () => _focusClock, value => _focusClock = value, 1f, Duration, autoPlay: false).From(0f).SetEase(EaseType.Linear))
 				.Join(
 					TweenApi.To(this, () => _focusValue, SetFocusValue, 1f, Duration, autoPlay: false)
 						.From(0f)

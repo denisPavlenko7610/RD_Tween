@@ -8,7 +8,7 @@ namespace RD.Tween.Examples
 	internal sealed class UiMotionPage : ShowcasePage
 	{
 		private const int ItemCount = 3;
-		private const float AutoInterval = 6.5f;
+		private const float AutoInterval = 4.6f;
 
 		private readonly VisualElement[] _items = new VisualElement[ItemCount];
 		private readonly float[] _itemScale = new float[ItemCount];
@@ -20,6 +20,8 @@ namespace RD.Tween.Examples
 		private VisualElement _xpFill;
 		private VisualElement _toast;
 		private VisualElement _claim;
+		private VisualElement _chest;
+		private float _bob;
 		private Label _coins;
 		private Label _level;
 
@@ -75,7 +77,8 @@ namespace RD.Tween.Examples
 
 			VisualElement hero = ShowcaseUI.Box("hero");
 			hero.Add(ShowcaseUI.Text("DAILY CHEST", "hero-title"));
-			hero.Add(ShowcaseUI.Box("chest"));
+			_chest = ShowcaseUI.Box("chest");
+			hero.Add(_chest);
 			screen.Add(hero);
 
 			_claim = ShowcaseUI.Button("CLAIM REWARD", PlayReward, "btn--primary", "claim");
@@ -133,6 +136,7 @@ namespace RD.Tween.Examples
 		{
 			ResetVisuals();
 			_nextAuto = Time.unscaledTime + 0.6f;
+			Float(() => _bob, SetBob, 1f, 1.1f).SetEase(EaseType.InOutSine).SetLoops(-1, TweenLoopType.Yoyo).Play();
 		}
 
 		public override void Tick()
@@ -141,12 +145,19 @@ namespace RD.Tween.Examples
 			{
 				_nextAuto = Time.unscaledTime + AutoInterval;
 				PlayReward();
-				TweenApi.DelayedCall(3.6f, PlayToast).SetTarget(this);
+				TweenApi.DelayedCall(2.9f, PlayToast).SetTarget(this);
 			}
+		}
+
+		private void SetBob(float value)
+		{
+			_bob = value;
+			ShowcaseUI.SetTranslate(_chest, 0f, -12f * value);
 		}
 
 		private void ResetVisuals()
 		{
+			SetBob(0f);
 			SetOverlay(0f);
 			SetPopupScale(0f);
 			for (int i = 0; i < ItemCount; i++)

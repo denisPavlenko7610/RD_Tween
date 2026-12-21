@@ -87,7 +87,9 @@ namespace RD.Tween.Examples
 			if (Time.unscaledTime >= _nextFooter)
 			{
 				_nextFooter = Time.unscaledTime + 0.5f;
-				_footer.text = $"{TweenApi.ActiveCount():N0} top-level tweens\n{1f / _smoothedDelta:0} FPS";
+				_footer.text = ShowcaseUI.HideStats
+					? string.Empty
+					: $"{TweenApi.ActiveCount():N0} top-level tweens\n{1f / _smoothedDelta:0} FPS";
 			}
 		}
 

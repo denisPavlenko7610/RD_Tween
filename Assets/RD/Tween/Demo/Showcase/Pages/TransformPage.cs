@@ -40,7 +40,7 @@ namespace RD.Tween.Examples
 			const float bottom = -2.15f;
 
 			Station move = AddStation("MoveTo", "cube.LocalMoveTo(up, 0.8f)\n  .SetLoops(-1, Yoyo)", new Vector3(-dx, top, 0f));
-			Station rotate = AddStation("Tween.To (any value)", "Tween.To(this, get, set, 360f, 2f)\n  .SetLoops(-1)", new Vector3(0f, top, 0f));
+			Station rotate = AddStation("Tween.To (any value)", "Tween.To(this, get, set, 360f, 2.4f)\n  .SetEase(Linear).SetLoops(-1)", new Vector3(0f, top, 0f));
 			Station scale = AddStation("ScaleTo + Color", "sphere.ScaleTo(big, 0.9f)\n  .SetEase(OutElastic)", new Vector3(dx, top, 0f));
 			Station jump = AddStation("JumpTo", "cube.LocalJumpTo(b, 0.7f, 0.9f)", new Vector3(-dx, bottom, 0f));
 			Station punch = AddStation("PunchScale", "cube.PunchScale(Vector3.one * 0.6f, 0.5f)", new Vector3(0f, bottom, 0f));
@@ -64,6 +64,7 @@ namespace RD.Tween.Examples
 					2.4f
 				)
 				.From(0f)
+				.SetEase(EaseType.Linear)
 				.SetLoops(-1);
 
 			Transform sphere = Spawn(PrimitiveType.Sphere, scale.Anchor, ShowcaseUI.Green, 0.8f);

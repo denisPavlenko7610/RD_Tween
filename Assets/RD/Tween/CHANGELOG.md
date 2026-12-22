@@ -20,7 +20,6 @@
 - New: `PlayBackwards`, `OnRewound`, `SetSpeedBased`, `PathTo`, `LocalPathTo` and UI Toolkit extensions.
 - New: `Tween Animation` component to set up tweens in the Inspector, with Edit Mode preview
   and path editing in the Scene view.
-- New: `package.json` for installing from a git URL.
 - Fixed: `SetDelay`, `SetLoops`, `OnComplete` and the other shared methods keep the concrete type, so
   `SetEase`, `From` and `Append` can follow them in a chain.
 

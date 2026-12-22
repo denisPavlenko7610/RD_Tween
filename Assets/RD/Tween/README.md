@@ -4,18 +4,11 @@ A small tween library for Unity 6000.0 and newer. Tweens run on the main thread 
 
 ## Install
 
-In **Window > Package Manager > + > Install package from git URL**:
+Import the package from the Unity Asset Store. Everything lands in `Assets/RD/Tween`. uGUI, TextMeshPro, UI Toolkit,
+audio and physics support compiles only when the matching package or module is enabled. With your own asmdef,
+reference `RD.Tween`, plus `RD.Tween.UGUI` for uGUI and TextMeshPro.
 
-```
-https://github.com/denisPavlenko7610/RD_Tween.git?path=/Assets/RD/Tween
-```
-
-Or copy `Assets/RD/Tween` into your project. uGUI, TextMeshPro, UI Toolkit, audio and physics support compiles only
-when the matching package or module is enabled. With your own asmdef, reference `RD.Tween`, plus `RD.Tween.UGUI` for
-uGUI and TextMeshPro.
-
-The demo scene `Demo/TweenExample.unity` opens only from a copy in `Assets`; Unity does not open scenes inside a git
-package.
+Open `Demo/TweenExample.unity` and press Play to see the demo.
 
 ## Quick start
 

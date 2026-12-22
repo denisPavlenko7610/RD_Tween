@@ -6,6 +6,7 @@
     "description": "Small, allocation-conscious tween library: values, transforms, UI, sequences, paths and Awaitable support.",
     "keywords": ["tween", "animation", "easing", "sequence", "ui"],
     "author": { "name": "RD" },
+    "license": "MIT",
     "repository": { "type": "git", "url": "https://github.com/denisPavlenko7610/RD_Tween.git" },
     "dependencies": {
         "com.unity.modules.ui": "1.0.0"

@@ -76,3 +76,7 @@ integrations with third-party assets.
 
 - [Reference](REFERENCE.md): timing, lifecycle, sequences, every extension.
 - [Changelog](CHANGELOG.md)
+
+## License
+
+[MIT](LICENSE.md)

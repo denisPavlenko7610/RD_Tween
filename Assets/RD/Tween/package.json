@@ -1,7 +1,7 @@
 {
     "name": "com.rd.tween",
     "displayName": "RD Tween",
-    "version": "2.0.0",
+    "version": "1.0.2",
     "unity": "6000.0",
     "description": "Small, allocation-conscious tween library: values, transforms, UI, sequences, paths and Awaitable support.",
     "keywords": ["tween", "animation", "easing", "sequence", "ui"],

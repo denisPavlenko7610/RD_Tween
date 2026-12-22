@@ -63,7 +63,7 @@ function Set-Version([string] $next) {
     $text = [IO.File]::ReadAllText($changelog)
     if ($text -notmatch "(?m)^## $([regex]::Escape($next))\s*$") {
         $entry = "## $next`n`n- TODO: describe the changes.`n`n"
-        $text = [regex]::Replace($text, '(?m)^## ', [System.Text.RegularExpressions.MatchEvaluator] { param($m) $entry + '## ' }, 1)
+        $text = ([regex] '(?m)^## ').Replace($text, [System.Text.RegularExpressions.MatchEvaluator] { param($m) $entry + '## ' }, 1)
         Write-Utf8 $changelog $text
         Write-Output "CHANGELOG.md: added a $next entry. Replace the TODO line before publishing."
     }
@@ -174,6 +174,11 @@ function Invoke-Unity([string] $exe, [string[]] $arguments, [string] $log) {
 
 if ($Show) { Write-Output "Product version: $current"; return }
 if ($Check) { Test-Package $current; return }
+
+# A project that links this package writes *.gen.csproj into it. They are regenerated, so drop them before packing.
+Get-ChildItem -LiteralPath (Join-Path $Root $product.assetRoot) -Recurse -File |
+    Where-Object { $_.Name -like '*.gen.csproj' -or $_.Name -like '*.gen.csproj.meta' } |
+    ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force; Write-Output "Removed generated file: $($_.Name)" }
 
 $next = Get-NextVersion
 if ($next -ne $current) { Set-Version $next; Write-Output "Product version: $current -> $next" }

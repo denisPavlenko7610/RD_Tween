@@ -1,6 +1,6 @@
 {
   "displayName": "RD Tween",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "assetRoot": "Assets/RD/Tween",
   "outputPrefix": "RD.Tween",
   "unity": "6000.0.85f2",

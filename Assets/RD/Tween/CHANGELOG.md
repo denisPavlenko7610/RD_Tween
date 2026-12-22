@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 1.0.2
 
 - Breaking: the `autoPlay` parameter is gone. In Play Mode tweens and sequences start by themselves.
   `Append`, `Join` and `Insert` take over any tween that has not advanced yet.

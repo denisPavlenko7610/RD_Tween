@@ -4,7 +4,7 @@
 - **Publisher:** RD
 - **Price:** Free
 - **Category:** Tools / Animation
-- **Version:** 1.0.1
+- **Version:** 2.0.0
 - **Minimum Unity:** 6000.0 (verified on 6000.0.85f2)
 - **Render pipeline:** independent
 - **Tags:** tween, animation, easing, sequence, ui, awaitable, punch, shake
@@ -24,14 +24,15 @@ Lightweight allocation-conscious tween library: values, transforms, UI, sequence
 
 ## Technical details
 
-- Assemblies: `RD.Tween`, `RD.Tween.UGUI` (optional), `RD.Tween.Internal`.
+- Assemblies: `RD.Tween`, `RD.Tween.Components`, `RD.Tween.Editor`, `RD.Tween.UGUI` (optional), `RD.Tween.Internal`.
 - Demo scene: `Assets/RD/Tween/Demo/TweenExample.unity`.
 - Documentation: `Assets/RD/Tween/README.md`.
 - Dependencies: none beyond built-in modules (uGUI integration is enabled only if installed).
 
-## Release notes (1.0.1)
+## Release notes (2.0.0)
 
-First public release.
+New API with auto-start, inspector component with preview and path editing, UI Toolkit, paths, backwards playback.
+Breaking changes from 1.x are listed in the CHANGELOG.
 
 ## Media (AssetStore/Media)
 

@@ -4,5 +4,9 @@
     "references": [
         "RD.Tween.Internal",
         "RD.Tween"
+    ],
+    "defineConstraints": ["RD_TWEEN_UIELEMENTS"],
+    "versionDefines": [
+        { "name": "com.unity.modules.uielements", "expression": "", "define": "RD_TWEEN_UIELEMENTS" }
     ]
 }

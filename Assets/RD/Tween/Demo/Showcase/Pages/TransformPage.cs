@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using TweenApi = RD.Tween.Tween;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>Transform shortcuts and effects on real 3D objects, each station labelled with the code that drives it.</summary>
 	internal sealed class TransformPage : ShowcasePage
@@ -52,7 +51,7 @@ namespace RD.Tween.Examples
 				.SetLoops(-1, TweenLoopType.Yoyo);
 
 			Transform rotateCube = Spawn(PrimitiveType.Cube, rotate.Anchor, ShowcaseUI.Accent, 1.1f);
-			TweenApi.To(
+			Tween.To(
 					this,
 					() => _spin,
 					value =>
@@ -72,33 +71,33 @@ namespace RD.Tween.Examples
 				.SetEase(EaseType.OutElastic)
 				.SetLoops(-1, TweenLoopType.Yoyo);
 			Material material = sphere.GetComponent<Renderer>().material;
-			TweenApi.To(sphere, () => material.color, value => material.color = value, ShowcaseUI.Pink, 0.9f)
+			Tween.To(sphere, () => material.color, value => material.color = value, ShowcaseUI.Pink, 0.9f)
 				.SetEase(EaseType.InOutSine)
 				.SetLoops(-1, TweenLoopType.Yoyo);
 
 			Vector3 jumpA = jump.Anchor + Vector3.left * 1.1f;
 			Vector3 jumpB = jump.Anchor + Vector3.right * 1.1f;
 			Transform jumper = Spawn(PrimitiveType.Cube, jumpA, ShowcaseUI.Amber, 0.7f);
-			TweenApi.Sequence()
-				.Append(jumper.LocalJumpTo(jumpB, 0.7f, 0.9f, autoPlay: false))
+			Tween.Sequence()
+				.Append(jumper.LocalJumpTo(jumpB, 0.7f, 0.9f))
 				.AppendInterval(0.15f)
-				.Append(jumper.LocalJumpTo(jumpA, 0.7f, 0.9f, autoPlay: false))
+				.Append(jumper.LocalJumpTo(jumpA, 0.7f, 0.9f))
 				.AppendInterval(0.15f)
 				.SetTarget(this)
 				.SetLoops(-1)
 				.Play();
 
 			Transform puncher = Spawn(PrimitiveType.Cube, punch.Anchor, ShowcaseUI.Pink, 1f);
-			TweenApi.Sequence()
-				.Append(puncher.PunchScale(Vector3.one * 0.6f, 0.5f, autoPlay: false))
+			Tween.Sequence()
+				.Append(puncher.PunchScale(Vector3.one * 0.6f, 0.5f))
 				.AppendInterval(0.8f)
 				.SetTarget(this)
 				.SetLoops(-1)
 				.Play();
 
 			Transform shaker = Spawn(PrimitiveType.Cube, shake.Anchor, ShowcaseUI.Cyan, 1f);
-			TweenApi.Sequence()
-				.Append(shaker.ShakeLocalPosition(new Vector3(0.35f, 0.35f, 0f), 0.6f, autoPlay: false))
+			Tween.Sequence()
+				.Append(shaker.ShakeLocalPosition(new Vector3(0.35f, 0.35f, 0f), 0.6f))
 				.AppendInterval(0.8f)
 				.SetTarget(this)
 				.SetLoops(-1)
@@ -128,7 +127,7 @@ namespace RD.Tween.Examples
 			{
 				if (go != null)
 				{
-					TweenApi.Kill(go.transform);
+					Tween.Kill(go.transform);
 					Object.Destroy(go);
 				}
 			}

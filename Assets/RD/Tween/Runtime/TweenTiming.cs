@@ -1,6 +1,6 @@
 using System;
 
-namespace RD.Tween
+namespace RDTween
 {
 	internal static class TweenTiming
 	{

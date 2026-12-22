@@ -2,7 +2,7 @@
 using System;
 using NUnit.Framework;
 
-namespace RD.Tween.Tests
+namespace RDTween.Tests
 {
 	public sealed class TweenSequenceTests
 	{
@@ -28,8 +28,7 @@ namespace RD.Tween.Tests
 				Getter,
 				Setter,
 				endValue,
-				duration,
-				autoPlay: false
+				duration
 			);
 		}
 
@@ -97,7 +96,7 @@ namespace RD.Tween.Tests
 				CreateChild(100f, 1f).SetEase(EaseType.Linear)
 			);
 
-			sequence.GotoNormalized(0.5f);
+			sequence.Goto(sequence.Duration * 0.5f);
 
 			Assert.That(_value, Is.EqualTo(50f).Within(0.0001f));
 		}

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>Draws an easing curve and a dot at the current (time, value) of a running tween.</summary>
 	internal sealed class EaseCurveElement : VisualElement

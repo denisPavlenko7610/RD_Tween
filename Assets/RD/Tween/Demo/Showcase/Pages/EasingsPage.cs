@@ -2,9 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using TweenApi = RD.Tween.Tween;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>Every easing curve, each driven by its own tween on one shared looping sequence.</summary>
 	internal sealed class EasingsPage : ShowcasePage
@@ -83,19 +82,18 @@ namespace RD.Tween.Examples
 
 		private void StartGrid()
 		{
-			TweenSequence sequence = TweenApi.Sequence();
-			sequence.Append(TweenApi.To(this, () => _clock, value => _clock = value, 1f, Duration, autoPlay: false).From(0f).SetEase(EaseType.Linear));
+			TweenSequence sequence = Tween.Sequence();
+			sequence.Append(Tween.To(this, () => _clock, value => _clock = value, 1f, Duration).From(0f).SetEase(EaseType.Linear));
 
 			foreach (Cell cell in _cells)
 			{
 				Cell captured = cell;
-				PropertyTween<float> tween = TweenApi.To(
+				PropertyTween<float> tween = Tween.To(
 						this,
 						() => captured.Value,
 						value => captured.Set(_clock, value),
 						1f,
-						Duration,
-						autoPlay: false
+						Duration
 					)
 					.From(0f)
 					.SetEase(cell.Ease);
@@ -119,10 +117,10 @@ namespace RD.Tween.Examples
 			_focusCode.text = $".SetEase(EaseType.{ease})";
 
 			_focus?.Kill();
-			TweenSequence sequence = TweenApi.Sequence()
-				.Append(TweenApi.To(this, () => _focusClock, value => _focusClock = value, 1f, Duration, autoPlay: false).From(0f).SetEase(EaseType.Linear))
+			TweenSequence sequence = Tween.Sequence()
+				.Append(Tween.To(this, () => _focusClock, value => _focusClock = value, 1f, Duration).From(0f).SetEase(EaseType.Linear))
 				.Join(
-					TweenApi.To(this, () => _focusValue, SetFocusValue, 1f, Duration, autoPlay: false)
+					Tween.To(this, () => _focusValue, SetFocusValue, 1f, Duration)
 						.From(0f)
 						.SetEase(ease)
 				)

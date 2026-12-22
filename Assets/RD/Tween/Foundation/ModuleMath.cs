@@ -1,6 +1,6 @@
 using System;
 
-namespace RD.Tween.Internal
+namespace RDTween.Internal
 {
 	public static class ModuleMath
 	{

@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using TweenApi = RD.Tween.Tween;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>Typical game UI motion: a reward popup, staggered items, a coin counter, a progress bar and a toast.</summary>
 	internal sealed class UiMotionPage : ShowcasePage
@@ -145,7 +144,7 @@ namespace RD.Tween.Examples
 			{
 				_nextAuto = Time.unscaledTime + AutoInterval;
 				PlayReward();
-				TweenApi.DelayedCall(2.9f, PlayToast).SetTarget(this);
+				Tween.DelayedCall(2.9f, PlayToast).SetTarget(this);
 			}
 		}
 
@@ -183,7 +182,7 @@ namespace RD.Tween.Examples
 			float targetCoins = _coinValue + 250f;
 			float targetXp = _xp + 0.35f;
 
-			TweenSequence sequence = TweenApi.Sequence()
+			TweenSequence sequence = Tween.Sequence()
 				.Append(Float(() => _overlayAlpha, SetOverlay, 1f, 0.25f).From(0f).SetEase(EaseType.OutQuad))
 				.Join(Float(() => _popupScale, SetPopupScale, 1f, 0.45f).From(0.5f).SetEase(EaseType.OutBack));
 
@@ -214,15 +213,15 @@ namespace RD.Tween.Examples
 
 		private void OnRewardComplete()
 		{
-			Float(() => _coinPulse, SetCoinPulse, 0f, 0.25f, autoPlay: true).SetEase(EaseType.OutBounce);
+			Float(() => _coinPulse, SetCoinPulse, 0f, 0.25f).SetEase(EaseType.OutBounce);
 			if (_xp < 1f)
 			{
 				return;
 			}
 
 			_levelValue++;
-			Float(() => _xp, SetXp, _xp - 1f, 0.4f, autoPlay: true).SetEase(EaseType.InOutQuad);
-			Float(() => _levelPulse, SetLevelPulse, 1f, 0.18f, autoPlay: true)
+			Float(() => _xp, SetXp, _xp - 1f, 0.4f).SetEase(EaseType.InOutQuad);
+			Float(() => _levelPulse, SetLevelPulse, 1f, 0.18f)
 				.From(0f)
 				.SetEase(EaseType.OutQuad)
 				.SetLoops(2, TweenLoopType.Yoyo);
@@ -230,7 +229,7 @@ namespace RD.Tween.Examples
 
 		private void PlayToast()
 		{
-			TweenApi.Sequence()
+			Tween.Sequence()
 				.Append(Float(() => _toastOffset, SetToast, 0f, 0.45f).From(1f).SetEase(EaseType.OutBack))
 				.AppendInterval(1.4f)
 				.Append(Float(() => _toastOffset, SetToast, 1f, 0.3f).SetEase(EaseType.InBack))
@@ -240,12 +239,12 @@ namespace RD.Tween.Examples
 
 		private void PlayShake()
 		{
-			Float(() => _shake, SetShake, 1f, 0.55f, autoPlay: true).From(0f).OnComplete(() => SetShake(0f));
+			Float(() => _shake, SetShake, 1f, 0.55f).From(0f).OnComplete(() => SetShake(0f));
 		}
 
 		private void PlayPress()
 		{
-			Float(() => _press, SetPress, 0.9f, 0.08f, autoPlay: true)
+			Float(() => _press, SetPress, 0.9f, 0.08f)
 				.From(1f)
 				.SetEase(EaseType.OutQuad)
 				.SetLoops(2, TweenLoopType.Yoyo);
@@ -255,9 +254,8 @@ namespace RD.Tween.Examples
 			System.Func<float> getter,
 			System.Action<float> setter,
 			float end,
-			float duration,
-			bool autoPlay = false
-		) => TweenApi.To(this, getter, setter, end, duration, autoPlay);
+			float duration
+		) => Tween.To(this, getter, setter, end, duration);
 
 		private void SetOverlay(float value)
 		{

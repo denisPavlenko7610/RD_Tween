@@ -5,7 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RD.Tween.Tests
+namespace RDTween.Tests
 {
 	public sealed class TweenCoreTests
 	{
@@ -33,7 +33,6 @@ namespace RD.Tween.Tests
 			Assert.IsFalse(tween.IsKilled);
 			Assert.IsFalse(tween.IsActive);
 			Assert.IsNull(tween.Target);
-			Assert.IsNull(tween.Id);
 			Assert.That(tween.Elapsed, Is.EqualTo(0d));
 			Assert.That(tween.TotalDuration, Is.EqualTo(1d));
 			Assert.That(tween.NormalizedPosition, Is.EqualTo(0f).Within(0.0001f));
@@ -171,18 +170,6 @@ namespace RD.Tween.Tests
 		}
 
 		[Test]
-		public void GotoNormalized_ClampsPositionIntoUnitRange()
-		{
-			ProbeTween tween = new ProbeTween();
-
-			tween.GotoNormalized(-2f);
-			Assert.That(tween.Evaluations[0], Is.EqualTo(0f).Within(0.0001f));
-
-			tween.GotoNormalized(3f);
-			Assert.That(tween.Evaluations[1], Is.EqualTo(1f).Within(0.0001f));
-		}
-
-		[Test]
 		public void Complete_FromIdle_RunsStartThenComplete_AndMarksCompleted()
 		{
 			ProbeTween tween = CreateRecordingTween();
@@ -277,7 +264,6 @@ namespace RD.Tween.Tests
 
 			Assert.Throws<InvalidOperationException>(() => tween.SetDelay(1f));
 			Assert.Throws<InvalidOperationException>(() => tween.SetTarget(this));
-			Assert.Throws<InvalidOperationException>(() => tween.SetId("probe"));
 		}
 
 		[Test]

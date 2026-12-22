@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace RD.Tween
+namespace RDTween
 {
 	public static class EaseUtility
 	{

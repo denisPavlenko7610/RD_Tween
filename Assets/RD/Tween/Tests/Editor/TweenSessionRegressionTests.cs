@@ -4,7 +4,7 @@ using System.Collections;
 using NUnit.Framework;
 using UnityEngine.TestTools;
 
-namespace RD.Tween.Tests
+namespace RDTween.Tests
 {
 	public sealed class TweenSessionRegressionTests
 	{

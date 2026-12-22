@@ -2,10 +2,9 @@ using System;
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.UIElements;
-using TweenApi = RD.Tween.Tween;
 using Random = UnityEngine.Random;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>Thousands of independent Vector3 tweens drawn with GPU instancing, with live frame statistics.</summary>
 	internal sealed class StressPage : ShowcasePage
@@ -90,7 +89,7 @@ namespace RD.Tween.Examples
 			}
 
 			string text =
-				$"Active tweens: {TweenApi.ActiveCount():N0}\n" +
+				$"Active tweens: {Tween.ActiveCount():N0}\n" +
 				$"Frame: {_smoothedDelta * 1000f:0.0} ms  ({1f / _smoothedDelta:0} FPS)";
 			if (_gcRecorder.Valid)
 			{
@@ -148,7 +147,7 @@ namespace RD.Tween.Examples
 
 		private void Spawn(int count)
 		{
-			TweenApi.Kill(this);
+			Tween.Kill(this);
 			_count = count;
 			_countLabel.text = $"{count:N0} cubes  ·  {count:N0} tweens";
 
@@ -183,7 +182,7 @@ namespace RD.Tween.Examples
 				target[slot] = Matrix4x4.TRS(start, Quaternion.identity, size);
 
 				Vector3 position = start;
-				TweenApi.To(
+				Tween.To(
 						this,
 						() => position,
 						value =>

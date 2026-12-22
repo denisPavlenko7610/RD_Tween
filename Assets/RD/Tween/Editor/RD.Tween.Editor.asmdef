@@ -1,0 +1,6 @@
+{
+    "name": "RD.Tween.Editor",
+    "rootNamespace": "RDTween.Editor",
+    "references": ["RD.Tween", "RD.Tween.Components"],
+    "includePlatforms": ["Editor"]
+}

@@ -1,5 +1,5 @@
 {
     "name": "RD.Tween.Internal",
-    "rootNamespace": "RD.Tween.Internal",
+    "rootNamespace": "RDTween.Internal",
     "references": []
 }

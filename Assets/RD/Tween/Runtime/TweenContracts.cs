@@ -1,4 +1,4 @@
-namespace RD.Tween
+namespace RDTween
 {
 	public enum TweenUpdateType
 	{
@@ -10,7 +10,9 @@ namespace RD.Tween
 	public enum TweenLoopType
 	{
 		Restart = 0,
-		Yoyo = 1
+		Yoyo = 1,
+		// Each cycle continues from where the previous one ended.
+		Incremental = 2
 	}
 
 	public enum TweenState

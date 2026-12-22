@@ -1,24 +1,50 @@
 using System;
 using System.Collections.Generic;
+using RDTween.Internal;
 
-namespace RD.Tween
+namespace RDTween
 {
-	public sealed class TweenSequence : TweenCore
+	public sealed class TweenSequence : TweenCore<TweenSequence>
 	{
 		private readonly struct Item
 		{
 			public readonly TweenCore Tween;
 			public readonly double Start;
+			// Authoring position among the leaf items, used to order them against callbacks.
+			public readonly int Order;
 
-			public Item(TweenCore tween, double start)
+			public Item(TweenCore tween, double start, int order = 0)
 			{
 				Tween = tween;
 				Start = start;
+				Order = order;
+			}
+		}
+
+		private readonly struct Callback
+		{
+			public readonly Action Action;
+			public readonly double Time;
+			// Number of items authored before this callback.
+			public readonly int Order;
+
+			public Callback(Action action, double time, int order)
+			{
+				Action = action;
+				Time = time;
+				Order = order;
 			}
 		}
 
 		private readonly List<Item> _items = new();
 		private List<Item> _timeline;
+		private readonly List<Callback> _callbacks = new();
+		private List<Callback> _callbackTimeline;
+		private long _callbackCursor;
+		private double _callbackTime;
+		private int _orderLimit = int.MaxValue;
+		// Set while playing on from a callback: tweens starting there capture what the callback left.
+		private double? _resumedFrom;
 		private double _duration;
 		private float _publicDuration;
 		private double _lastAppendStart;
@@ -49,6 +75,19 @@ namespace RD.Tween
 			return this;
 		}
 
+		public TweenSequence AppendCallback(Action callback)
+		{
+			AddCallback(_duration, callback);
+			return this;
+		}
+
+		public TweenSequence InsertCallback(float time, Action callback)
+		{
+			TweenArguments.ValidateDuration(time);
+			AddCallback(time, callback);
+			return this;
+		}
+
 		public TweenSequence AppendInterval(float duration)
 		{
 			EnsureCanEdit();
@@ -62,14 +101,16 @@ namespace RD.Tween
 		protected override void PrepareTween()
 		{
 			_timeline = new List<Item>(_items.Count);
-			CollectItems(_timeline, 0d);
+			_callbackTimeline = new List<Callback>(_callbacks.Count);
+			int order = 0;
+			CollectItems(_timeline, _callbackTimeline, 0d, ref order);
 		}
 
 		protected override void EvaluateTween(float normalizedPosition) => EvaluatePosition(normalizedPosition);
 
 		internal override void EvaluatePosition(double position)
 		{
-			double time = position * Duration;
+			double time = _orderLimit == int.MaxValue ? position * Duration : _callbackTime;
 			while (_appliedCount > 0 && _timeline[_appliedCount - 1].Start > time && !EvaluationCancelled)
 			{
 				_timeline[--_appliedCount].Tween.RestoreFromSequence();
@@ -78,14 +119,18 @@ namespace RD.Tween
 			while (_appliedCount < _timeline.Count && !EvaluationCancelled)
 			{
 				Item item = _timeline[_appliedCount];
-				if (item.Start > time)
+				if (item.Start > time || (item.Start == time && item.Order >= _orderLimit))
 				{
 					break;
 				}
 
 				if (!item.Tween.HasPrepared)
 				{
-					SamplePrefix(item.Start);
+					if (item.Start != _resumedFrom)
+					{
+						SamplePrefix(item.Start);
+					}
+
 					if (EvaluationCancelled || !item.Tween.PrepareFromSequence())
 					{
 						return;
@@ -138,7 +183,132 @@ namespace RD.Tween
 			}
 
 			_items.Clear();
+			_callbacks.Clear();
+			_callbackTimeline?.Clear();
 			_timeline?.Clear();
+		}
+
+		// Plays callbacks passed on the way to activeTime, in either Yoyo direction.
+		internal override bool Advance(double activeTime, double position, bool withCallbacks)
+		{
+			int count = _callbackTimeline?.Count ?? 0;
+			if (count == 0)
+			{
+				return Sample(position);
+			}
+
+			if (IsBackwards)
+			{
+				ResetTimelineCursor(activeTime);
+				return Sample(position);
+			}
+
+			double duration = Duration;
+			int loops = TweenTiming.EffectiveLoops(Duration, Loops);
+			int revision = Revision;
+			_resumedFrom = null;
+			while (true)
+			{
+				long cycle = _callbackCursor / count;
+				if (loops > 0 && cycle >= loops)
+				{
+					break;
+				}
+
+				int index = (int)(_callbackCursor % count);
+				bool backward = LoopType == TweenLoopType.Yoyo && (cycle & 1) == 1;
+				Callback callback = _callbackTimeline[backward ? count - 1 - index : index];
+				if (cycle * duration + (backward ? duration - callback.Time : callback.Time) > activeTime)
+				{
+					break;
+				}
+
+				_callbackCursor++;
+				if (!withCallbacks)
+				{
+					continue;
+				}
+
+				// Bring the tweens to the callback's moment first.
+				_callbackTime = callback.Time;
+				_orderLimit = callback.Order;
+				bool sampled;
+				try
+				{
+					sampled = Sample(duration == 0d ? 1d : callback.Time / duration);
+				}
+				finally
+				{
+					_orderLimit = int.MaxValue;
+				}
+
+				if (!sampled)
+				{
+					return false;
+				}
+
+				try
+				{
+					callback.Action();
+				}
+				catch (Exception exception)
+				{
+					UnityLogger.LogException(exception);
+				}
+
+				if (revision != Revision || !CheckTargets())
+				{
+					return false;
+				}
+
+				_resumedFrom = callback.Time;
+			}
+
+			bool result = Sample(position);
+			_resumedFrom = null;
+			return result;
+		}
+
+		// Marks every callback before activeTime as passed, so the next ones run from there.
+		internal override void ResetTimelineCursor(double activeTime)
+		{
+			_callbackCursor = 0;
+			int count = _callbackTimeline?.Count ?? 0;
+			double duration = Duration;
+			if (count == 0 || duration == 0d)
+			{
+				return;
+			}
+
+			long cycle = (long)(activeTime / duration);
+			int loops = TweenTiming.EffectiveLoops(Duration, Loops);
+			if (loops > 0 && cycle >= loops)
+			{
+				cycle = loops - 1;
+			}
+
+			bool backward = LoopType == TweenLoopType.Yoyo && (cycle & 1) == 1;
+			double local = activeTime - cycle * duration;
+			_callbackCursor = cycle * count;
+			foreach (Callback callback in _callbackTimeline)
+			{
+				if ((backward ? duration - callback.Time : callback.Time) < local)
+				{
+					_callbackCursor++;
+				}
+			}
+		}
+
+		private void AddCallback(double time, Action callback)
+		{
+			EnsureCanEdit();
+			if (callback == null)
+			{
+				throw new ArgumentNullException(nameof(callback));
+			}
+
+			_callbacks.Add(new Callback(callback, time, _items.Count));
+			SetDuration(Math.Max(_duration, time));
 		}
 
 		private void SamplePrefix(double time)
@@ -150,20 +320,45 @@ namespace RD.Tween
 			}
 		}
 
-		private void CollectItems(List<Item> timeline, double offset)
+		private void CollectItems(List<Item> timeline, List<Callback> callbacks, double offset, ref int order)
 		{
-			foreach (Item item in _items)
+			for (int index = 0; index <= _items.Count; index++)
 			{
+				foreach (Callback callback in _callbacks)
+				{
+					if (callback.Order == index)
+					{
+						InsertOrdered(callbacks, new Callback(callback.Action, offset + callback.Time, order));
+					}
+				}
+
+				if (index == _items.Count)
+				{
+					break;
+				}
+
+				Item item = _items[index];
 				double start = offset + item.Start + item.Tween.Delay;
 				if (item.Tween is TweenSequence sequence)
 				{
-					sequence.CollectItems(timeline, start);
+					sequence.CollectItems(timeline, callbacks, start, ref order);
 				}
 				else
 				{
-					InsertOrdered(timeline, new Item(item.Tween, start));
+					InsertOrdered(timeline, new Item(item.Tween, start, order++));
 				}
 			}
+		}
+
+		private static void InsertOrdered(List<Callback> callbacks, Callback callback)
+		{
+			int index = callbacks.Count;
+			while (index > 0 && callbacks[index - 1].Time > callback.Time)
+			{
+				index--;
+			}
+
+			callbacks.Insert(index, callback);
 		}
 
 		private void AddTween(double start, TweenCore tween)

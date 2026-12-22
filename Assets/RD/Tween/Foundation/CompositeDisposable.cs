@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace RD.Tween.Internal
+namespace RDTween.Internal
 {
 	public sealed class CompositeDisposable : IDisposable
 	{

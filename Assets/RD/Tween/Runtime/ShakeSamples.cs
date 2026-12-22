@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace RD.Tween
+namespace RDTween
 {
 	internal static class ShakeSamples
 	{

@@ -4,7 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-namespace RD.Tween.Tests
+namespace RDTween.Tests
 {
 	public sealed class TweenLifecycleRegressionTests
 	{
@@ -12,7 +12,7 @@ namespace RD.Tween.Tests
 		public void EditModeRegistrationFailureLeavesIdle()
 		{
 			using TweenManager manager = new TweenManager();
-			TweenCore tween = manager.To(this, () => 0f, _ => { }, 1f, 1f, false);
+			TweenCore tween = manager.To(this, () => 0f, _ => { }, 1f, 1f);
 			Assert.Throws<InvalidOperationException>(() => tween.Play());
 			Assert.Throws<InvalidOperationException>(() => tween.Goto(0.2f, play: true));
 			Assert.That(tween.State, Is.EqualTo(TweenState.Idle));
@@ -29,7 +29,7 @@ namespace RD.Tween.Tests
 			using TweenManager manager = new TweenManager();
 			int callbacks = 0;
 			float value = 2f;
-			PropertyTween<float> tween = manager.To(this, () => value, next => value = next, 5f, 1f, false);
+			PropertyTween<float> tween = manager.To(this, () => value, next => value = next, 5f, 1f);
 			tween.OnStart(() => callbacks++).OnUpdate(() => callbacks++).OnComplete(() => callbacks++);
 			tween.Goto(0.4f).Complete(withCallbacks: false).Rewind();
 			Assert.That(callbacks, Is.Zero);
@@ -45,11 +45,11 @@ namespace RD.Tween.Tests
 			using TweenManager manager = new TweenManager();
 			TweenCore tween = null;
 			int writes = 0;
-			tween = manager.To(this, () => { tween.Kill(); return 0f; }, _ => writes++, 1f, 1f, false);
+			tween = manager.To(this, () => { tween.Kill(); return 0f; }, _ => writes++, 1f, 1f);
 			tween.Complete();
 			Assert.That(tween.IsKilled, Is.True);
 			Assert.That(writes, Is.Zero);
-			tween = manager.To(this, () => 0f, _ => tween.Kill(), 1f, 1f, false);
+			tween = manager.To(this, () => 0f, _ => tween.Kill(), 1f, 1f);
 			tween.Goto(0.5f);
 			Assert.That(tween.IsKilled, Is.True);
 		}
@@ -59,17 +59,17 @@ namespace RD.Tween.Tests
 		{
 			using TweenManager manager = new TweenManager();
 			int writes = 0;
-			PropertyTween<float> tween = manager.To(this, () => float.NaN, _ => writes++, 1f, 1f, false);
+			PropertyTween<float> tween = manager.To(this, () => float.NaN, _ => writes++, 1f, 1f);
 			Assert.Throws<ArgumentOutOfRangeException>(() => tween.From(float.PositiveInfinity));
 			Assert.Throws<ArgumentOutOfRangeException>(() => tween.Goto(0f));
 			Assert.That(tween.IsKilled, Is.True);
 
-			PropertyTween<float> relative = manager.To(this, () => float.MaxValue, _ => writes++, float.MaxValue, 1f, false)
+			PropertyTween<float> relative = manager.To(this, () => float.MaxValue, _ => writes++, float.MaxValue, 1f)
 				.SetRelative();
 			Assert.Throws<ArgumentOutOfRangeException>(() => relative.Complete());
 			Assert.That(writes, Is.Zero);
 
-			PropertyTween<float> setterFailure = manager.To(this, () => 0f, _ => throw new InvalidOperationException("setter"), 1f, 1f, false);
+			PropertyTween<float> setterFailure = manager.To(this, () => 0f, _ => throw new InvalidOperationException("setter"), 1f, 1f);
 			Assert.Throws<InvalidOperationException>(() => setterFailure.Complete());
 			Assert.That(setterFailure.IsKilled, Is.True);
 		}
@@ -78,7 +78,7 @@ namespace RD.Tween.Tests
 		public void SubscribersAreIsolatedAndAddedSubscriberRunsOnNextNotification()
 		{
 			using TweenManager manager = new TweenManager();
-			TweenCore tween = manager.To(this, () => 0f, _ => { }, 1f, 1f, false);
+			TweenCore tween = manager.To(this, () => 0f, _ => { }, 1f, 1f);
 			int called = 0;
 			Action callback = () => throw new InvalidOperationException("isolated subscriber");
 			callback += () => { called++; tween.OnComplete(() => called += 10); };
@@ -96,9 +96,9 @@ namespace RD.Tween.Tests
 		{
 			using TweenManager manager = new TweenManager();
 			Assert.Throws<ArgumentOutOfRangeException>(() =>
-				manager.To(this, () => Quaternion.identity, _ => { }, default(Quaternion), 1f, false));
+				manager.To(this, () => Quaternion.identity, _ => { }, default(Quaternion), 1f));
 			float value = -float.MaxValue;
-			manager.To(this, () => value, next => value = next, float.MaxValue, 1f, false)
+			manager.To(this, () => value, next => value = next, float.MaxValue, 1f)
 				.SetEase(EaseType.Linear).Goto(0.5f);
 			Assert.That(value, Is.Zero);
 			Assert.Throws<ArgumentOutOfRangeException>(() => EaseUtility.Evaluate(EaseType.Linear, float.NaN));

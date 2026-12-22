@@ -3,7 +3,7 @@ using System;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace RD.Tween.Tests
+namespace RDTween.Tests
 {
 	public sealed class TweenTimelineRegressionTests
 	{
@@ -37,14 +37,14 @@ namespace RD.Tween.Tests
 			Assert.That(_value, Is.EqualTo(5f));
 			sequence.Rewind();
 			Assert.That(_value, Is.Zero);
-			sequence.GotoNormalized(0.75f);
+			sequence.Goto(sequence.Duration * 0.75f);
 			Assert.That(_value, Is.EqualTo(15f));
 		}
 
 		[Test]
 		public void NestedDelayedZeroDurationRestoresIndependentPropertyBeforeActivation()
 		{
-			TweenCore step = _manager.To(this, () => _other, value => _other = value, 42f, 0f, false)
+			TweenCore step = _manager.To(this, () => _other, value => _other = value, 42f, 0f)
 				.From(8f)
 				.SetDelay(0.25f);
 			TweenSequence inner = _manager.Sequence().Append(step).Append(Child(20f));
@@ -91,7 +91,6 @@ namespace RD.Tween.Tests
 			Assert.Throws<InvalidOperationException>(() => inner.SetSpeed(2f));
 			Assert.Throws<InvalidOperationException>(() => inner.SetUpdate(true));
 			Assert.Throws<InvalidOperationException>(() => inner.SetTarget(this));
-			Assert.Throws<InvalidOperationException>(() => inner.SetId("child"));
 			Assert.That(outer.Duration, Is.EqualTo(1f));
 		}
 
@@ -108,7 +107,7 @@ namespace RD.Tween.Tests
 		public void SeekingAtFirstYoyoBoundaryAndCompletingSecondCycleAgreeWithPublicProgress()
 		{
 			TweenCore tween = Child(10f).SetLoops(2, TweenLoopType.Yoyo).SetDelay(2f);
-			tween.GotoNormalized(1f);
+			tween.Goto(tween.Duration * 1f);
 			Assert.That(tween.Elapsed, Is.EqualTo(3d));
 			Assert.That(tween.LoopsDone, Is.EqualTo(1));
 			Assert.That(tween.NormalizedPosition, Is.EqualTo(1f));
@@ -145,7 +144,7 @@ namespace RD.Tween.Tests
 		}
 
 		private PropertyTween<float> Child(float end, float duration = 1f) =>
-			_manager.To(this, () => _value, value => _value = value, end, duration, false).SetEase(EaseType.Linear);
+			_manager.To(this, () => _value, value => _value = value, end, duration).SetEase(EaseType.Linear);
 	}
 }
 #endif

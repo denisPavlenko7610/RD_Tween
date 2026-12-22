@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
-namespace RD.Tween.Tests
+namespace RDTween.Tests
 {
 	public sealed class TweenPlayerLoopRegressionTests
 	{
@@ -31,7 +31,7 @@ namespace RD.Tween.Tests
 			List<float> values = new List<float>();
 			float previousCapture = -1f;
 			TweenSequence sequence = _manager.Sequence().Append(Child(10f, 0.08f))
-				.Append(_manager.To(this, () => previousCapture = _value, value => _value = value, 20f, 0.08f, false)
+				.Append(_manager.To(this, () => previousCapture = _value, value => _value = value, 20f, 0.08f)
 					.SetEase(EaseType.Linear));
 
 			sequence.SetLoops(2, TweenLoopType.Yoyo).OnUpdate(() => values.Add(_value)).Play();
@@ -168,7 +168,7 @@ namespace RD.Tween.Tests
 				{
 					_manager.Dispose();
 				}
-			}, 1f, 1f, false);
+			}, 1f, 1f);
 
 			switch (phase)
 			{
@@ -204,7 +204,7 @@ namespace RD.Tween.Tests
 			GameObject owner = new GameObject("Tween owner");
 			TweenCore paused = _manager.To(owner, () => 0f, _ => { }, 1f, 1f).Pause().SetTarget(this);
 			TweenCore playing = _manager.To(owner, () => 0f, _ => { }, 1f, 1f);
-			TweenCore child = _manager.To(owner, () => 0f, _ => { }, 1f, 1f, false);
+			TweenCore child = _manager.To(owner, () => 0f, _ => { }, 1f, 1f);
 			TweenCore sequence = _manager.Sequence().Append(_manager.Sequence().Append(child)).Play();
 
 			Object.Destroy(owner);
@@ -221,7 +221,7 @@ namespace RD.Tween.Tests
 			try
 			{
 				Time.timeScale = 0f;
-				TweenCore tween = _manager.To(owner, () => 0f, _ => { }, 1f, 1f, false)
+				TweenCore tween = _manager.To(owner, () => 0f, _ => { }, 1f, 1f)
 					.SetUpdate(TweenUpdateType.Fixed, unscaledTime: true).Play().Pause();
 				Object.Destroy(owner);
 				yield return WaitFor(() => tween.IsKilled);
@@ -297,7 +297,7 @@ namespace RD.Tween.Tests
 			yield return WaitFor(() => terminals == 1);
 
 			TweenCore idle = Child(1f);
-			ObserveLoops(idle, () => terminals++);
+			ObserveCompletion(idle, () => terminals++);
 			_manager.Dispose();
 			yield return WaitFor(() => terminals == 2);
 			Assert.That(idle.IsKilled, Is.True);
@@ -317,7 +317,7 @@ namespace RD.Tween.Tests
 		}
 
 		private PropertyTween<float> Child(float end, float duration = 1f) =>
-			_manager.To(this, () => _value, value => _value = value, end, duration, false).SetEase(EaseType.Linear);
+			_manager.To(this, () => _value, value => _value = value, end, duration).SetEase(EaseType.Linear);
 
 		private void Step(float delta) => _manager.Update(TweenUpdateType.Normal, delta, delta);
 
@@ -344,19 +344,6 @@ namespace RD.Tween.Tests
 			catch (OperationCanceledException) when (token.IsCancellationRequested)
 			{
 				cancelled?.Invoke();
-			}
-			catch (Exception exception)
-			{
-				Debug.LogException(exception);
-			}
-		}
-
-		private static async void ObserveLoops(TweenCore tween, Action finished)
-		{
-			try
-			{
-				await tween.WaitForLoopsAsync(100);
-				finished();
 			}
 			catch (Exception exception)
 			{

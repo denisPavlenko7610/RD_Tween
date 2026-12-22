@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>Shared scene objects that pages need: the camera, the UI panel and a root for 3D content.</summary>
 	internal sealed class ShowcaseContext

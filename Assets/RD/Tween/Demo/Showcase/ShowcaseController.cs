@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
-using RD.Tween.Internal;
+using RDTween.Internal;
 using UnityEngine;
 using UnityEngine.UIElements;
-using TweenApi = RD.Tween.Tween;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>
 	/// Entry point of the RD Tween showcase scene. Builds a tabbed UI Toolkit shell in code, owns the pages and runs an
@@ -89,7 +88,7 @@ namespace RD.Tween.Examples
 				_nextFooter = Time.unscaledTime + 0.5f;
 				_footer.text = ShowcaseUI.HideStats
 					? string.Empty
-					: $"{TweenApi.ActiveCount():N0} top-level tweens\n{1f / _smoothedDelta:0} FPS";
+					: $"{Tween.ActiveCount():N0} top-level tweens\n{1f / _smoothedDelta:0} FPS";
 			}
 		}
 

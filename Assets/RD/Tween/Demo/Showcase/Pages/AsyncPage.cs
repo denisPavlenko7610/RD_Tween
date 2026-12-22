@@ -2,9 +2,8 @@ using System;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.UIElements;
-using TweenApi = RD.Tween.Tween;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>Linear async flow: each step awaits a tween, the current code line lights up, and cancellation is safe.</summary>
 	internal sealed class AsyncPage : ShowcasePage
@@ -13,7 +12,7 @@ namespace RD.Tween.Examples
 		{
 			"await panel.FadeIn(0.35f).WaitForCompletionAsync(token);",
 			"await coins.CountTo(500, 0.9f).WaitForCompletionAsync(token);",
-			"await badge.Pulse().SetLoops(-1, Yoyo).WaitForLoopsAsync(4, token);",
+			"await badge.Pulse().SetLoops(4, Yoyo).WaitForCompletionAsync(token);",
 			"await panel.FadeOut(0.3f).WaitForCompletionAsync(token);"
 		};
 
@@ -108,7 +107,7 @@ namespace RD.Tween.Examples
 			_run.Cancel();
 			_run.Dispose();
 			_run = null;
-			TweenApi.Kill(this);
+			Tween.Kill(this);
 			Highlight(-1);
 			Log("Cancelled: the waiter stopped and the page killed its own tweens.");
 		}
@@ -138,24 +137,23 @@ namespace RD.Tween.Examples
 
 			Highlight(0);
 			Log("Fading in...");
-			await TweenApi.To(this, () => _alpha, SetAlpha, 1f, 0.35f).SetEase(EaseType.OutQuad).WaitForCompletionAsync(token);
+			await Tween.To(this, () => _alpha, SetAlpha, 1f, 0.35f).SetEase(EaseType.OutQuad).WaitForCompletionAsync(token);
 
 			Highlight(1);
 			Log("Counting...");
-			await TweenApi.To(this, () => _count, SetCount, 500f, 0.9f).SetEase(EaseType.OutCubic).WaitForCompletionAsync(token);
+			await Tween.To(this, () => _count, SetCount, 500f, 0.9f).SetEase(EaseType.OutCubic).WaitForCompletionAsync(token);
 
 			Highlight(2);
-			Log("Pulsing until 4 loops are done...");
-			TweenCore pulse = TweenApi.To(this, () => _pulse, SetPulse, 1f, 0.22f)
+			Log("Pulsing 4 loops...");
+			await Tween.To(this, () => _pulse, SetPulse, 1f, 0.22f)
 				.SetEase(EaseType.OutQuad)
-				.SetLoops(-1, TweenLoopType.Yoyo);
-			await pulse.WaitForLoopsAsync(4, token);
-			pulse.Kill();
+				.SetLoops(4, TweenLoopType.Yoyo)
+				.WaitForCompletionAsync(token);
 			SetPulse(0f);
 
 			Highlight(3);
 			Log("Fading out...");
-			await TweenApi.To(this, () => _alpha, SetAlpha, 0f, 0.3f).SetEase(EaseType.InQuad).WaitForCompletionAsync(token);
+			await Tween.To(this, () => _alpha, SetAlpha, 0f, 0.3f).SetEase(EaseType.InQuad).WaitForCompletionAsync(token);
 		}
 
 		private void Highlight(int index)

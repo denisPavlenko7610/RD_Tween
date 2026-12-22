@@ -2,9 +2,8 @@ using System;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UIElements;
-using TweenApi = RD.Tween.Tween;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>A sequence with Append, Join, Insert and intervals, its timeline, a live playhead and lifecycle controls.</summary>
 	internal sealed class SequencePage : ShowcasePage
@@ -132,7 +131,7 @@ namespace RD.Tween.Examples
 			text.Append("State: ").Append(_sequence?.State.ToString() ?? "None")
 				.Append("\nPosition: ").Append(position.ToString("0.00"))
 				.Append("\nLoops done: ").Append(_sequence?.LoopsDone ?? 0)
-				.Append("\nActive tweens: ").Append(TweenApi.ActiveCount());
+				.Append("\nActive tweens: ").Append(Tween.ActiveCount());
 			_state.text = text.ToString();
 		}
 
@@ -154,16 +153,16 @@ namespace RD.Tween.Examples
 			SetScale(1f);
 			SetColor(ShowcaseUI.Cyan);
 
-			TweenSequence sequence = TweenApi.Sequence()
+			TweenSequence sequence = Tween.Sequence()
 				.Append(Float(() => _x, SetX, 1f, 0.8f).SetEase(EaseType.OutCubic))
 				.Join(Float(() => _rotation, SetRotation, 180f, 0.6f).SetEase(EaseType.OutBack))
 				.Insert(0.3f, Float(() => _scale, SetScale, 1.35f, 0.4f).SetEase(EaseType.OutQuad))
-				.Append(TweenApi.To(this, () => _color, SetColor, ShowcaseUI.Amber, 0.5f, autoPlay: false))
+				.Append(Tween.To(this, () => _color, SetColor, ShowcaseUI.Amber, 0.5f))
 				.AppendInterval(0.4f)
 				.Append(Float(() => _x, SetX, 0f, 0.7f).SetEase(EaseType.InOutQuint))
 				.Join(Float(() => _rotation, SetRotation, 0f, 0.7f).SetEase(EaseType.InOutQuint))
 				.Join(Float(() => _scale, SetScale, 1f, 0.7f).SetEase(EaseType.InOutQuint))
-				.Join(TweenApi.To(this, () => _color, SetColor, ShowcaseUI.Cyan, 0.7f, autoPlay: false));
+				.Join(Tween.To(this, () => _color, SetColor, ShowcaseUI.Cyan, 0.7f));
 
 			sequence.SetTarget(this).SetLoops(_loop ? -1 : 1).SetSpeed(_speed);
 			_sequence = sequence.Play();
@@ -187,7 +186,7 @@ namespace RD.Tween.Examples
 		}
 
 		private PropertyTween<float> Float(Func<float> getter, Action<float> setter, float end, float duration) =>
-			TweenApi.To(this, getter, setter, end, duration, autoPlay: false);
+			Tween.To(this, getter, setter, end, duration);
 
 		private void SetX(float value)
 		{

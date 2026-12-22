@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using UnityEngine;
 
-namespace RD.Tween.Internal
+namespace RDTween.Internal
 {
 	public static partial class UnityLogger
 	{

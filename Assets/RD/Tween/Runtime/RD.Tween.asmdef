@@ -1,5 +1,11 @@
 {
     "name": "RD.Tween",
-    "rootNamespace": "RD.Tween",
-    "references": ["RD.Tween.Internal"]
+    "rootNamespace": "RDTween",
+    "references": ["RD.Tween.Internal"],
+    "versionDefines": [
+        { "name": "com.unity.modules.uielements", "expression": "", "define": "RD_TWEEN_UIELEMENTS" },
+        { "name": "com.unity.modules.audio", "expression": "", "define": "RD_TWEEN_AUDIO" },
+        { "name": "com.unity.modules.physics", "expression": "", "define": "RD_TWEEN_PHYSICS" },
+        { "name": "com.unity.modules.physics2d", "expression": "", "define": "RD_TWEEN_PHYSICS2D" }
+    ]
 }

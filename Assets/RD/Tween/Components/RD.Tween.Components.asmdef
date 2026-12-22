@@ -1,0 +1,8 @@
+{
+    "name": "RD.Tween.Components",
+    "rootNamespace": "RDTween",
+    "references": ["RD.Tween", "RD.Tween.UGUI", "UnityEngine.UI"],
+    "versionDefines": [
+        { "name": "com.unity.ugui", "expression": "", "define": "RD_UGUI" }
+    ]
+}

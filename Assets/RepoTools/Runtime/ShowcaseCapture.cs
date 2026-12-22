@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
-using RD.Tween.Examples;
+using RDTween.Examples;
 using UnityEngine;
 
 namespace RD.RepoTools

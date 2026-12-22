@@ -1,9 +1,11 @@
 {
   "name": "RD.Tween.Tests",
-  "rootNamespace": "RD.Tween.Tests",
+  "rootNamespace": "RDTween.Tests",
   "references": [
     "RD.Tween.Internal",
-    "RD.Tween"
+    "RD.Tween",
+    "RD.Tween.Components",
+    "RD.Tween.Editor"
   ],
   "includePlatforms": [
     "Editor"

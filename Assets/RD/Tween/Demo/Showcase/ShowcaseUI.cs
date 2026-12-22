@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>Small factory helpers that keep the page code readable.</summary>
 	internal static class ShowcaseUI

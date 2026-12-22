@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading;
 
-namespace RD.Tween.Internal
+namespace RDTween.Internal
 {
 	public sealed class DisposableAction : IDisposable
 	{

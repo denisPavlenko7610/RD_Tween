@@ -2,7 +2,8 @@
   "name": "RD.Tween.PlayModeTests",
   "references": [
     "RD.Tween.Internal",
-    "RD.Tween"
+    "RD.Tween",
+    "RD.Tween.Components"
   ],
   "includePlatforms": [],
   "optionalUnityReferences": [

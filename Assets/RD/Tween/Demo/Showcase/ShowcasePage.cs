@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using TweenApi = RD.Tween.Tween;
 
-namespace RD.Tween.Examples
+namespace RDTween.Examples
 {
 	/// <summary>
 	/// One tab of the showcase. A page builds its UI once, starts its animations on Enter and kills everything it owns on
@@ -42,7 +41,7 @@ namespace RD.Tween.Examples
 
 		public virtual void Exit()
 		{
-			TweenApi.Kill(this);
+			Tween.Kill(this);
 		}
 
 		public virtual void Tick()
@@ -51,7 +50,7 @@ namespace RD.Tween.Examples
 
 		public virtual void Dispose()
 		{
-			TweenApi.Kill(this);
+			Tween.Kill(this);
 		}
 
 		protected abstract void Construct(VisualElement root);

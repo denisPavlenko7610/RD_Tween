@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace RD.Tween
+namespace RDTween
 {
 	[DisallowMultipleComponent]
 	internal sealed class TweenRunner : MonoBehaviour

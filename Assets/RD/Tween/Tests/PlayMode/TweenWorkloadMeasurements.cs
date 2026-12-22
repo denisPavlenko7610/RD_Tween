@@ -3,7 +3,7 @@ using System;
 using System.Diagnostics;
 using NUnit.Framework;
 
-namespace RD.Tween.Tests
+namespace RDTween.Tests
 {
 	public sealed class TweenWorkloadMeasurements
 	{
@@ -81,8 +81,8 @@ namespace RD.Tween.Tests
 				if (sequence)
 				{
 					manager.Sequence()
-						.Append(manager.To(null, Read, Write, 1f, Duration * 0.5f, false))
-						.Append(manager.To(null, Read, Write, 2f, Duration * 0.5f, false))
+						.Append(manager.To(null, Read, Write, 1f, Duration * 0.5f))
+						.Append(manager.To(null, Read, Write, 2f, Duration * 0.5f))
 						.Play();
 				}
 				else

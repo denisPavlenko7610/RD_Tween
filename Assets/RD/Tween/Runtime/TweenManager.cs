@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using RD.Tween.Internal;
+using RDTween.Internal;
 
-namespace RD.Tween
+namespace RDTween
 {
-	public sealed partial class TweenManager : IDisposable
+	internal sealed partial class TweenManager : IDisposable
 	{
 		private const string RunnerName = "[RD.Tween]";
 		private static TweenManager _default;
@@ -93,21 +93,21 @@ namespace RD.Tween
 			Func<float> getter,
 			Action<float> setter,
 			float endValue,
-			float duration,
-			bool autoPlay = true
+			float duration
 		)
 		{
-			return CreatePropertyTween(
-				target,
-				getter,
-				setter,
-				endValue,
-				duration,
-				autoPlay,
-				TweenArguments.LerpUnclamped,
-				(left, right) => left + right,
-				TweenArguments.Finite
-			);
+			return Register(new PropertyTween<float>(target, getter, setter, endValue, duration, TweenValues.Float));
+		}
+
+		public PropertyTween<int> To(
+			object target,
+			Func<int> getter,
+			Action<int> setter,
+			int endValue,
+			float duration
+		)
+		{
+			return Register(new PropertyTween<int>(target, getter, setter, endValue, duration, TweenValues.Int));
 		}
 
 		public PropertyTween<Vector2> To(
@@ -115,21 +115,10 @@ namespace RD.Tween
 			Func<Vector2> getter,
 			Action<Vector2> setter,
 			Vector2 endValue,
-			float duration,
-			bool autoPlay = true
+			float duration
 		)
 		{
-			return CreatePropertyTween(
-				target,
-				getter,
-				setter,
-				endValue,
-				duration,
-				autoPlay,
-				TweenArguments.LerpUnclamped,
-				(left, right) => left + right,
-				TweenArguments.Finite
-			);
+			return Register(new PropertyTween<Vector2>(target, getter, setter, endValue, duration, TweenValues.Vector2));
 		}
 
 		public PropertyTween<Vector3> To(
@@ -137,21 +126,10 @@ namespace RD.Tween
 			Func<Vector3> getter,
 			Action<Vector3> setter,
 			Vector3 endValue,
-			float duration,
-			bool autoPlay = true
+			float duration
 		)
 		{
-			return CreatePropertyTween(
-				target,
-				getter,
-				setter,
-				endValue,
-				duration,
-				autoPlay,
-				TweenArguments.LerpUnclamped,
-				(left, right) => left + right,
-				TweenArguments.Finite
-			);
+			return Register(new PropertyTween<Vector3>(target, getter, setter, endValue, duration, TweenValues.Vector3));
 		}
 
 		public PropertyTween<Color> To(
@@ -159,21 +137,10 @@ namespace RD.Tween
 			Func<Color> getter,
 			Action<Color> setter,
 			Color endValue,
-			float duration,
-			bool autoPlay = true
+			float duration
 		)
 		{
-			return CreatePropertyTween(
-				target,
-				getter,
-				setter,
-				endValue,
-				duration,
-				autoPlay,
-				TweenArguments.LerpUnclamped,
-				(left, right) => left + right,
-				TweenArguments.Finite
-			);
+			return Register(new PropertyTween<Color>(target, getter, setter, endValue, duration, TweenValues.Color));
 		}
 
 		public PropertyTween<Quaternion> To(
@@ -181,21 +148,10 @@ namespace RD.Tween
 			Func<Quaternion> getter,
 			Action<Quaternion> setter,
 			Quaternion endValue,
-			float duration,
-			bool autoPlay = true
+			float duration
 		)
 		{
-			return CreatePropertyTween(
-				target,
-				getter,
-				setter,
-				endValue,
-				duration,
-				autoPlay,
-				Quaternion.SlerpUnclamped,
-				(left, right) => left * right,
-				TweenArguments.NormalizeRotation
-			);
+			return Register(new PropertyTween<Quaternion>(target, getter, setter, endValue, duration, TweenValues.Quaternion));
 		}
 
 		public TweenSequence Sequence()
@@ -204,6 +160,7 @@ namespace RD.Tween
 			TweenSequence sequence = new TweenSequence();
 
 			sequence.Manager = this;
+			sequence.AutoPlay();
 
 			return sequence;
 		}
@@ -235,20 +192,13 @@ namespace RD.Tween
 
 		public int Kill(object target, bool complete = false) => Group(GroupAction.Kill, target, option: complete);
 
-		public int KillById(object id, bool complete = false) =>
-			Group(GroupAction.Kill, id, byId: true, option: complete);
-
 		public int KillAll(bool complete = false) => Group(GroupAction.Kill, null, all: true, option: complete);
 
 		public int Pause(object target) => Group(GroupAction.Pause, target);
 
-		public int PauseById(object id) => Group(GroupAction.Pause, id, byId: true);
-
 		public int PauseAll() => Group(GroupAction.Pause, null, all: true);
 
 		public int Resume(object target) => Group(GroupAction.Resume, target);
-
-		public int ResumeById(object id) => Group(GroupAction.Resume, id, byId: true);
 
 		public int ResumeAll() => Group(GroupAction.Resume, null, all: true);
 
@@ -258,16 +208,7 @@ namespace RD.Tween
 			option: withCallbacks
 		);
 
-		public int CompleteById(object id, bool withCallbacks = true) => Group(
-			GroupAction.Complete,
-			id,
-			byId: true,
-			option: withCallbacks
-		);
-
 		public bool IsTweening(object target) => Group(GroupAction.Find, target) != 0;
-
-		public bool IsTweeningId(object id) => Group(GroupAction.Find, id, byId: true) != 0;
 
 		public int ActiveCount() => Group(GroupAction.Count, null, all: true);
 
@@ -293,7 +234,7 @@ namespace RD.Tween
 				for (int index = _active.Count - 1; index >= 0; index--)
 				{
 					TweenCore tween = _active[index];
-					if (!tween.IsComplete || tween.IsEvaluating)
+					if (!tween.IsSequenceOwned && (!tween.IsComplete || tween.IsEvaluating))
 					{
 						tween.KillFromManager();
 					}
@@ -347,7 +288,7 @@ namespace RD.Tween
 				for (int index = _active.Count - 1; index >= 0 && !_disposed; index--)
 				{
 					TweenCore tween = _active[index];
-					if (!tween.IsActive || tween.RegistrationPass == _updatePass)
+					if (!tween.IsActive || tween.IsSequenceOwned || tween.RegistrationPass == _updatePass)
 					{
 						continue;
 					}
@@ -398,38 +339,21 @@ namespace RD.Tween
 			}
 		}
 
-		private PropertyTween<T> CreatePropertyTween<T>(
-			object target,
-			Func<T> getter,
-			Action<T> setter,
+		internal PropertyTween<T> To<T>(
+			object state,
+			Func<object, T> read,
+			Action<object, T> write,
 			T endValue,
 			float duration,
-			bool autoPlay,
-			Func<T, T, float, T> interpolate,
-			Func<T, T, T> add,
-			Func<T, string, T> validate
-		)
+			TweenValue<T> value
+		) =>
+			Register(new PropertyTween<T>(state, read, write, endValue, duration, value));
+
+		private PropertyTween<T> Register<T>(PropertyTween<T> tween)
 		{
 			EnsureAvailable();
-			PropertyTween<T> tween = new PropertyTween<T>(
-				target,
-				getter,
-				setter,
-				endValue,
-				duration,
-				interpolate,
-				add,
-				validate
-			)
-			{
-				Manager = this
-			};
-
-			if (autoPlay)
-			{
-				tween.Play();
-			}
-
+			tween.Manager = this;
+			tween.AutoPlay();
 			return tween;
 		}
 
@@ -443,7 +367,7 @@ namespace RD.Tween
 			Count
 		}
 
-		private int Group(GroupAction action, object key, bool byId = false, bool all = false, bool option = false)
+		private int Group(GroupAction action, object key, bool all = false, bool option = false)
 		{
 			if (action is GroupAction.Find or GroupAction.Count)
 			{
@@ -472,7 +396,8 @@ namespace RD.Tween
 					int index = action == GroupAction.Kill ? limit - 1 - offset : offset;
 					TweenCore tween = _active[index];
 					if (!tween.IsActive
-						|| (!all && !(byId ? Equals(tween.Id, key) : ReferenceEquals(tween.Target, key)))
+						|| tween.IsSequenceOwned
+						|| (!all && !ReferenceEquals(tween.Target, key))
 						|| !tween.IsActive
 						|| _disposed)
 					{
@@ -534,7 +459,7 @@ namespace RD.Tween
 			for (int index = 0; index < _active.Count; index++)
 			{
 				TweenCore tween = _active[index];
-				if (!_disposed && (tween.IsActive || tween.IsEvaluating))
+				if (!_disposed && !tween.IsSequenceOwned && (tween.IsActive || tween.IsEvaluating))
 				{
 					_active[kept++] = tween;
 				}

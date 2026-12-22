@@ -2,11 +2,11 @@
 using System;
 using NUnit.Framework;
 
-namespace RD.Tween.Tests
+namespace RDTween.Tests
 {
 	public sealed class TweenPlayModeTests
 	{
-		private const string FirstTweenId = "tween-play-mode-first";
+		private static readonly object FirstTarget = new object();
 
 		private float _firstValue;
 
@@ -17,7 +17,7 @@ namespace RD.Tween.Tests
 		[TearDown]
 		public void TearDown()
 		{
-			Tween.Kill(this);
+			Tween.KillAll();
 			_firstValue = 0f;
 			_secondValue = 0f;
 
@@ -31,15 +31,15 @@ namespace RD.Tween.Tests
 		[Test]
 		public void Sequence_UsesExplicitlyUnplayedChildren()
 		{
-			PropertyTween<float> first = Tween.To(this, GetFirstValue, SetFirstValue, 10f, 1f, autoPlay: false);
-			PropertyTween<float> second = Tween.To(this, GetSecondValue, SetSecondValue, 20f, 1f, autoPlay: false);
+			PropertyTween<float> first = Tween.To(this, GetFirstValue, SetFirstValue, 10f, 1f);
+			PropertyTween<float> second = Tween.To(this, GetSecondValue, SetSecondValue, 20f, 1f);
 
 			TweenSequence sequence = Tween.Sequence()
 				.Append(first)
 				.Join(second);
 
 			sequence.SetTarget(this).Play();
-			sequence.GotoNormalized(0.5f);
+			sequence.Goto(sequence.Duration * 0.5f);
 
 			Assert.That(_firstValue, Is.EqualTo(7.5f).Within(0.0001f));
 			Assert.That(_secondValue, Is.EqualTo(15f).Within(0.0001f));
@@ -48,9 +48,10 @@ namespace RD.Tween.Tests
 		}
 
 		[Test]
-		public void Sequence_RejectsPlayingChildWithoutTakingOwnership()
+		public void Sequence_RejectsAdvancedChildWithoutTakingOwnership()
 		{
-			PropertyTween<float> child = Tween.To(this, GetFirstValue, SetFirstValue, 10f, 1f);
+			PropertyTween<float> child = Tween.To(this, GetFirstValue, SetFirstValue, 10f, 1f)
+				.Goto(0.5f, play: true);
 			TweenSequence sequence = Tween.Sequence();
 			Assert.Throws<InvalidOperationException>(() => sequence.Append(child));
 			Assert.IsTrue(child.IsPlaying);
@@ -58,20 +59,21 @@ namespace RD.Tween.Tests
 		}
 
 		[Test]
-		public void GroupControl_OperatesByIdAndTarget()
+		public void GroupControl_OperatesByTarget()
 		{
 			TweenCore first = Tween.To(this, GetFirstValue, SetFirstValue, 10f, 1f)
-				.SetId(FirstTweenId);
+				.SetTarget(FirstTarget);
 			TweenCore second = Tween.To(this, GetSecondValue, SetSecondValue, 20f, 1f);
 
-			Assert.That(Tween.PauseById(FirstTweenId), Is.EqualTo(1));
+			Assert.That(Tween.Pause(FirstTarget), Is.EqualTo(1));
 			Assert.IsTrue(first.IsPaused);
 			Assert.IsTrue(second.IsPlaying);
 
-			Assert.That(Tween.Resume(this), Is.EqualTo(1));
+			Assert.That(Tween.Resume(FirstTarget), Is.EqualTo(1));
 			Assert.IsTrue(first.IsPlaying);
 
-			Assert.That(Tween.Complete(this), Is.EqualTo(2));
+			Assert.That(Tween.Complete(FirstTarget), Is.EqualTo(1));
+			Assert.That(Tween.Complete(this), Is.EqualTo(1));
 			Assert.IsTrue(first.IsComplete);
 			Assert.IsTrue(second.IsComplete);
 			Assert.That(_firstValue, Is.EqualTo(10f).Within(0.0001f));

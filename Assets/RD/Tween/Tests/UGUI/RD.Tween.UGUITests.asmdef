@@ -1,0 +1,20 @@
+{
+  "name": "RD.Tween.UGUITests",
+  "references": [
+    "RD.Tween",
+    "RD.Tween.UGUI",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "defineConstraints": [
+    "RD_TWEEN_TEST_FRAMEWORK",
+    "RD_UGUI"
+  ],
+  "versionDefines": [
+    { "name": "com.unity.test-framework", "expression": "1.1.0", "define": "RD_TWEEN_TEST_FRAMEWORK" },
+    { "name": "com.unity.ugui", "expression": "", "define": "RD_UGUI" }
+  ]
+}

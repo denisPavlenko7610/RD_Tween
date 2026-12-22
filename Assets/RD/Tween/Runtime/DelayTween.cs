@@ -1,4 +1,4 @@
-namespace RD.Tween
+namespace RDTween
 {
 	internal sealed class DelayTween : TweenCore
 	{

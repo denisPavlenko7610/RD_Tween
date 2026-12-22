@@ -2,7 +2,7 @@
 using System;
 using NUnit.Framework;
 
-namespace RD.Tween.Tests
+namespace RDTween.Tests
 {
 	public sealed class EaseUtilityTests
 	{

@@ -1,8 +1,8 @@
 using System;
-using RD.Tween.Internal;
+using RDTween.Internal;
 using UnityEngine;
 
-namespace RD.Tween
+namespace RDTween
 {
 	internal static class TweenArguments
 	{

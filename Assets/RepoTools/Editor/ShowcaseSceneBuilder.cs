@@ -19,7 +19,7 @@ namespace RD.RepoTools
 		private const string PanelSettingsPath = Folder + "/ShowcasePanelSettings.asset";
 		private const string ThemePath = Folder + "/ShowcaseTheme.tss";
 		private const string StyleSheetPath = Folder + "/Showcase.uss";
-		private const string ControllerType = "RD.Tween.Examples.ShowcaseController, RD.Tween.Examples";
+		private const string ControllerType = "RDTween.Examples.ShowcaseController, RD.Tween.Examples";
 
 		[MenuItem("Tools/RD/Showcase/Build Capture Player")]
 		public static void BuildCapturePlayer()

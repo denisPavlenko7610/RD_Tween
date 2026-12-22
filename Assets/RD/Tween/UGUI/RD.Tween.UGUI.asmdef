@@ -1,7 +1,7 @@
 {
     "name": "RD.Tween.UGUI",
-    "rootNamespace": "RD.Tween",
-    "references": ["RD.Tween", "UnityEngine.UI"],
+    "rootNamespace": "RDTween",
+    "references": ["RD.Tween", "UnityEngine.UI", "Unity.TextMeshPro"],
     "defineConstraints": ["RD_UGUI"],
     "versionDefines": [
         {

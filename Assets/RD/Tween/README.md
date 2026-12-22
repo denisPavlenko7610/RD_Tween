@@ -79,4 +79,4 @@ integrations with third-party assets.
 
 ## License
 
-[MIT](LICENSE.md)
+[Unity Asset Store EULA](LICENSE.md)
